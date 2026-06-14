@@ -1,0 +1,283 @@
+{
+  "info": {
+    "_postman_id": "8f6c3214-41d2-4d2a-8bc2-10f84ae7beaa",
+    "name": "CarateHope Customer Portal API",
+    "description": "Dedicated Postman Collection for the newly built CarateHope Customer Portal Module. Covers registration, login, logout, profile management, and order history.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register Customer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"phone\": \"+919876543210\",\n    \"password\": \"customer123\",\n    \"name\": \"Rahul Sharma\",\n    \"email\": \"rahul@example.com\",\n    \"shipping_address\": \"123 Street, Delhi\",\n    \"permanent_address\": \"123 Street, Delhi\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/public/register",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "public",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login Customer",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "if (jsonData.success && jsonData.data.token) {",
+              "    pm.collectionVariables.set(\"customer_token\", jsonData.data.token);",
+              "    console.log(\"Saved customer_token successfully!\");",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"phone\": \"+919876543210\",\n    \"password\": \"customer123\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/public/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "public",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Customer Profile",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{customer_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/public/profile",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "public",
+            "profile"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Customer Profile",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{customer_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"Rahul Sharma Updated\",\n    \"email\": \"rahul_updated@example.com\",\n    \"shipping_address\": \"456 New Street, Delhi\",\n    \"permanent_address\": \"123 Street, Delhi\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/public/profile",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "public",
+            "profile"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Customer Orders",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{customer_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/public/orders",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "public",
+            "orders"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Customer Order Detail",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{customer_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/public/orders/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "public",
+            "orders",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Logout Customer",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{customer_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/public/logout",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "public",
+            "logout"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api",
+      "type": "string"
+    },
+    {
+      "key": "customer_token",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
